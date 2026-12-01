@@ -1,0 +1,16 @@
+name: validate-manifests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render kustomize overlay
+        run: kubectl kustomize apps/guestbook/overlays/dev > /tmp/rendered.yaml
+      - name: Schema validation
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary /tmp/rendered.yaml
