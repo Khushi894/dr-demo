@@ -1,0 +1,240 @@
+{
+  "started": "2026-12-01 11:01:27",
+  "failover_trials": [
+    {
+      "repl_interval_s": 2.0,
+      "trial": 1,
+      "acked_writes": 1122,
+      "detect_s": 0.421,
+      "promote_s": 0.008,
+      "rto_router_s": 0.428,
+      "rto_client_s": 0.478,
+      "failed_client_attempts": 9,
+      "lost_acked_writes": 64,
+      "rpo_observed_s": 0.704,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 2.0,
+      "trial": 2,
+      "acked_writes": 1076,
+      "detect_s": 0.564,
+      "promote_s": 0.011,
+      "rto_router_s": 0.576,
+      "rto_client_s": 0.622,
+      "failed_client_attempts": 11,
+      "lost_acked_writes": 67,
+      "rpo_observed_s": 0.794,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 2.0,
+      "trial": 3,
+      "acked_writes": 1080,
+      "detect_s": 0.542,
+      "promote_s": 0.007,
+      "rto_router_s": 0.549,
+      "rto_client_s": 0.581,
+      "failed_client_attempts": 11,
+      "lost_acked_writes": 66,
+      "rpo_observed_s": 0.737,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 1.0,
+      "trial": 1,
+      "acked_writes": 1093,
+      "detect_s": 0.419,
+      "promote_s": 0.01,
+      "rto_router_s": 0.43,
+      "rto_client_s": 0.475,
+      "failed_client_attempts": 9,
+      "lost_acked_writes": 47,
+      "rpo_observed_s": 0.571,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 1.0,
+      "trial": 2,
+      "acked_writes": 1088,
+      "detect_s": 0.557,
+      "promote_s": 0.011,
+      "rto_router_s": 0.568,
+      "rto_client_s": 0.594,
+      "failed_client_attempts": 11,
+      "lost_acked_writes": 61,
+      "rpo_observed_s": 0.661,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 1.0,
+      "trial": 3,
+      "acked_writes": 1084,
+      "detect_s": 0.553,
+      "promote_s": 0.008,
+      "rto_router_s": 0.561,
+      "rto_client_s": 0.581,
+      "failed_client_attempts": 11,
+      "lost_acked_writes": 57,
+      "rpo_observed_s": 0.636,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 0.25,
+      "trial": 1,
+      "acked_writes": 1065,
+      "detect_s": 0.405,
+      "promote_s": 0.009,
+      "rto_router_s": 0.413,
+      "rto_client_s": 0.429,
+      "failed_client_attempts": 8,
+      "lost_acked_writes": 6,
+      "rpo_observed_s": 0.056,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 0.25,
+      "trial": 2,
+      "acked_writes": 1026,
+      "detect_s": 0.578,
+      "promote_s": 0.009,
+      "rto_router_s": 0.588,
+      "rto_client_s": 0.636,
+      "failed_client_attempts": 12,
+      "lost_acked_writes": 18,
+      "rpo_observed_s": 0.196,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    },
+    {
+      "repl_interval_s": 0.25,
+      "trial": 3,
+      "acked_writes": 1096,
+      "detect_s": 0.538,
+      "promote_s": 0.008,
+      "rto_router_s": 0.546,
+      "rto_client_s": 0.002,
+      "failed_client_attempts": 11,
+      "lost_acked_writes": 20,
+      "rpo_observed_s": 0.22,
+      "new_primary_epoch": 2,
+      "new_primary_quick_check": "ok",
+      "epoch2_restore_matches_live": true
+    }
+  ],
+  "logical_corruption": {
+    "rows_before_incident": 869,
+    "rows_after_incident": 643,
+    "standby_rows_after_incident": 643,
+    "detection_delay_s": 2.5,
+    "restore_A_pitr": {
+      "snapshot_used": "snap-0000000779-1796123020484.db.gz",
+      "snapshot_seq": 779,
+      "corrupt_snapshots_skipped": [],
+      "journal_entries_replayed": 90,
+      "last_seq": 869,
+      "rows": 869,
+      "state_hash": "c69f106a6203fe74",
+      "integrity_check": "ok",
+      "phases_s": {
+        "checksum_s": 0.0001,
+        "gunzip_s": 0.0006,
+        "content_verify_s": 0.0016,
+        "replay_s": 0.0184,
+        "integrity_s": 0.0068
+      },
+      "total_s": 0.0327,
+      "missing_vs_acked": 209,
+      "lost_post_incident_writes": 209,
+      "lost_pre_incident_writes": 0
+    },
+    "restore_B_skip_bad_txn": {
+      "snapshot_used": "snap-0000000779-1796123020484.db.gz",
+      "snapshot_seq": 779,
+      "corrupt_snapshots_skipped": [],
+      "journal_entries_replayed": 299,
+      "last_seq": 1079,
+      "rows": 1078,
+      "state_hash": "950add9db255c601",
+      "integrity_check": "ok",
+      "phases_s": {
+        "checksum_s": 0.0001,
+        "gunzip_s": 0.0007,
+        "content_verify_s": 0.0017,
+        "replay_s": 0.0162,
+        "integrity_s": 0.0096
+      },
+      "total_s": 0.0309,
+      "missing_vs_acked": 0,
+      "unexpected_extra": 0
+    },
+    "rto_restore_validated_s": 0.064,
+    "rto_serving_via_router_s": 0.173,
+    "post_recovery_write_status": 200
+  },
+  "backup_integrity": {
+    "corrupt_newest_snapshot": {
+      "detected": true,
+      "fell_back_to": "snap-0000000779-1796123020484.db.gz",
+      "extra_entries_replayed": 252,
+      "final_state_identical_to_clean_restore": true,
+      "total_s": 0.0261,
+      "clean_total_s": 0.0206
+    },
+    "missing_journal_entry_in_replay_window": {
+      "detected": true,
+      "message": "journal gap: expected seq 973, found 974"
+    },
+    "missing_journal_entry_before_snapshot": {
+      "restore_succeeded": true,
+      "state_identical": true
+    },
+    "tampered_journal_entry": {
+      "detected": true,
+      "message": "damaged journal entry at line 541 of /home/claude/dr-demo/run/integrity/e/journal.jsonl"
+    }
+  },
+  "scale_bench": {
+    "rows": 1000000,
+    "db_mb": 23.1,
+    "snapshot_gz_mb": 7.1,
+    "backup_time_s": 2.21,
+    "journal_tail_entries": 100000,
+    "restore": {
+      "snapshot_used": "snap-0001000000-1796123028247.db.gz",
+      "snapshot_seq": 1000000,
+      "corrupt_snapshots_skipped": [],
+      "journal_entries_replayed": 100000,
+      "last_seq": 1100000,
+      "rows": 1100000,
+      "state_hash": "440e411636fe2704",
+      "integrity_check": "ok",
+      "phases_s": {
+        "checksum_s": 0.0074,
+        "gunzip_s": 0.0797,
+        "content_verify_s": 2.1219,
+        "replay_s": 1.4092,
+        "integrity_s": 2.1979
+      },
+      "total_s": 5.845
+    },
+    "replay_entries_per_s": 70962,
+    "restored_rows": 1100000,
+    "integrity": "ok"
+  }
+}

@@ -1,0 +1,24 @@
+== Scenario 1: primary crash (kill -9) under load -> automatic failover ==
+  failover repl=2.0s trial=1: RTO(client)=0.478s detect=0.421s promote=0.008s lost=64 writes RPO~0.704s re-protected=True
+  failover repl=2.0s trial=2: RTO(client)=0.622s detect=0.564s promote=0.011s lost=67 writes RPO~0.794s re-protected=True
+  failover repl=2.0s trial=3: RTO(client)=0.581s detect=0.542s promote=0.007s lost=66 writes RPO~0.737s re-protected=True
+  failover repl=1.0s trial=1: RTO(client)=0.475s detect=0.419s promote=0.01s lost=47 writes RPO~0.571s re-protected=True
+  failover repl=1.0s trial=2: RTO(client)=0.594s detect=0.557s promote=0.011s lost=61 writes RPO~0.661s re-protected=True
+  failover repl=1.0s trial=3: RTO(client)=0.581s detect=0.553s promote=0.008s lost=57 writes RPO~0.636s re-protected=True
+  failover repl=0.25s trial=1: RTO(client)=0.429s detect=0.405s promote=0.009s lost=6 writes RPO~0.056s re-protected=True
+  failover repl=0.25s trial=2: RTO(client)=0.636s detect=0.578s promote=0.009s lost=18 writes RPO~0.196s re-protected=True
+  failover repl=0.25s trial=3: RTO(client)=0.002s detect=0.538s promote=0.008s lost=20 writes RPO~0.22s re-protected=True
+== Scenario 2: logical corruption (bad DELETE) -> restore from backup ==
+  INCIDENT: operator ran DELETE of even ids at seq 871 (rows before: 869)
+  replication propagated the damage: primary rows=643 standby rows=643
+  PITR (A): replayed 90 entries, lost 209 post-incident writes, 0 pre-incident
+  Skip-bad-txn (B): missing=0 extra=0
+  RTO restore->validated 0.064s, ->serving 0.173s
+== Scenario 3: backup integrity checks ==
+  corrupt_newest_snapshot: {'detected': True, 'fell_back_to': 'snap-0000000779-1796123020484.db.gz', 'extra_entries_replayed': 252, 'final_state_identical_to_clean_restore': True, 'total_s': 0.0261, 'clean_total_s': 0.0206}
+  missing_journal_entry_in_replay_window: {'detected': True, 'message': 'journal gap: expected seq 973, found 974'}
+  missing_journal_entry_before_snapshot: {'restore_succeeded': True, 'state_identical': True}
+  tampered_journal_entry: {'detected': True, 'message': 'damaged journal entry at line 541 of /home/claude/dr-demo/run/integrity/e/journal.jsonl'}
+== Scenario 4: restore scale benchmark ==
+  1,000,000 rows / 23 MB: backup 2.2s, restore total 5.845s {'checksum_s': 0.0074, 'gunzip_s': 0.0797, 'content_verify_s': 2.1219, 'replay_s': 1.4092, 'integrity_s': 2.1979}, replay 70,962 entries/s
+DONE
